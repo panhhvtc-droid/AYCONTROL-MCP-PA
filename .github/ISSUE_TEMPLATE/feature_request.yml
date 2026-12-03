@@ -1,0 +1,16 @@
+name: Feature request / Đề xuất tính năng
+description: An idea to make AYCONTROL-MCP-PA more useful / Ý tưởng cải tiến
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to do? / Bạn muốn làm gì?
+      description: Write it as you would ask the AI / Viết như câu bạn sẽ nói với AI
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: ayControl Editor / app version
+      placeholder: vd Editor 1.7.5.1, Android 3.15.2

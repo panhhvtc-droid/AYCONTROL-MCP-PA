@@ -1,0 +1,63 @@
+name: Bug report / Báo lỗi
+description: Something does not work / Có gì đó chạy sai
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste tokens, passwords or private site data.** / **Không dán token, mật khẩu hay thông tin riêng của công trình.**
+  - type: input
+    id: version
+    attributes:
+      label: AYCONTROL-MCP-PA version / Phiên bản AYCONTROL-MCP-PA
+      description: Shown in Claude Settings → Extensions, or ask the AI "which version?"
+      placeholder: vd 0.2.2
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: ayControl Editor / app version
+      placeholder: vd Editor 1.7.5.1, Android 3.15.2
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Device model / Model thiết bị
+      placeholder: vd Android phone, iPad
+  - type: dropdown
+    id: ai
+    attributes:
+      label: AI app / Ứng dụng AI
+      options:
+        - Claude Desktop
+        - Google Antigravity
+        - Codex (ChatGPT desktop / CLI)
+        - Cursor
+        - Other / Khác
+    validations:
+      required: true
+  - type: input
+    id: model_ai
+    attributes:
+      label: AI model / Model AI
+      placeholder: vd Claude Opus, Gemini Flash
+  - type: input
+    id: os
+    attributes:
+      label: OS + Python
+      placeholder: vd Windows 11, Python 3.12
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Chuyện gì xảy ra?
+      description: What you asked the AI, which tool it called, what you expected / Bạn bảo AI làm gì, AI gọi tool nào, bạn mong đợi gì
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Error text or log / Nội dung lỗi hoặc log
+      description: Tool result or extension log (Claude Settings → Extensions → View logs)
+      render: text

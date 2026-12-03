@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem / Lỗi bảo mật
+    url: https://github.com/panhhvtc-droid/AYCONTROL-MCP-PA/security/policy
+    about: Please report security problems privately by e-mail / Báo lỗi bảo mật qua email, không mở issue công khai.

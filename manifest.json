@@ -1,0 +1,173 @@
+{
+  "manifest_version": "0.2",
+  "name": "aycontrol-mcp-pa",
+  "display_name": "AYCONTROL-MCP-PA (ayControl) v0.2.2 - 03.12.2026",
+  "icon": "icon.png",
+  "version": "0.2.2",
+  "description": "Phien ban 0.2.2 (sua doi 03/12/2026). MCP dung file giao dien ayControl (.a3z) tu dia chi nhom KNX: phong, den bat/tat, den dim DALI, rem, canh, trang thai cua; sao luu, lich su, hoan tac. Khong dieu khien truc tiep.",
+  "long_description": "Dung, doc, sua file ayControl (.a3z) de mo bang ayControl Editor va chuyen len app dien thoai. Moi lan ghi deu sao luu va co the hoan tac; xem truoc bang dry_run.",
+  "author": {
+    "name": "Nguyễn Phương Anh - Sebeno",
+    "email": "panhhvtc@gmail.com",
+    "url": "https://github.com/panhhvtc-droid/AYCONTROL-MCP-PA"
+  },
+  "license": "GPL-3.0-only",
+  "server": {
+    "type": "python",
+    "entry_point": "server/aycontrol_mcp.py",
+    "mcp_config": {
+      "command": "python",
+      "args": [
+        "${__dirname}/server/aycontrol_mcp.py"
+      ],
+      "env": {
+        "AYC_PROJECT": "${user_config.ayc_project}",
+        "AYC_READONLY": "${user_config.ayc_readonly}",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "ayc_info",
+      "description": "Phien ban MCP, du an dang mo, thu muc du lieu, che do chi doc. Goi dau tien."
+    },
+    {
+      "name": "ayc_open",
+      "description": "Mo (chon) file .a3z co san lam du an hien tai. Khong sua file."
+    },
+    {
+      "name": "ayc_new",
+      "description": "Tao file .a3z moi (du an rong, 1 ket noi KNX IP) va chon lam du an hien tai. Sau do dung ayc_create_room de dung phong."
+    },
+    {
+      "name": "ayc_summary",
+      "description": "Tong quan du an dang mo: ten, ket noi KNX, danh sach phong va so control."
+    },
+    {
+      "name": "ayc_list_rooms",
+      "description": "Danh sach phong (id, ten, bieu tuong, so trang, so control)."
+    },
+    {
+      "name": "ayc_get_room",
+      "description": "Xem 1 phong: cac nhom (theo trang dien thoai) va control, kem dia chi nhom (GA) va address_id. Cau truc tra ve dung lam 'groups' cho ayc_rep"
+    },
+    {
+      "name": "ayc_find",
+      "description": "Tim control theo ten (khong phan biet dau/hoa thuong) hoac theo dia chi nhom (vd '1/0/3'). Tra phong chua control."
+    },
+    {
+      "name": "ayc_create_room",
+      "description": "Tao phong moi voi cac nhom control; tu dung 3 bo cuc (dien thoai, tablet doc, tablet ngang). Moi nhom = 1 trang dien thoai (toi da 7 control"
+    },
+    {
+      "name": "ayc_replace_room",
+      "description": "Dung lai noi dung 1 phong theo cau truc moi (giu vi tri, anh nen, bieu tuong). Dung de them/bot/doi thu tu control: lay cau truc bang ayc_ge"
+    },
+    {
+      "name": "ayc_rename_room",
+      "description": "Doi ten phong."
+    },
+    {
+      "name": "ayc_delete_room",
+      "description": "Xoa phong cung cac trang va control chi thuoc phong do. Bat buoc confirm=true. Co the hoan tac bang ayc_undo."
+    },
+    {
+      "name": "ayc_rename_control",
+      "description": "Doi ten (nhan) cua 1 control."
+    },
+    {
+      "name": "ayc_set_address",
+      "description": "Doi dia chi nhom (GA) cua 1 dia chi da co. Lay address_id tu ayc_get_room / ayc_find."
+    },
+    {
+      "name": "ayc_delete_control",
+      "description": "Xoa 1 control khoi moi trang. Bat buoc confirm=true. Hoan tac duoc bang ayc_undo."
+    },
+    {
+      "name": "ayc_set_connection",
+      "description": "Dat danh sach dia chi ket noi KNX (thu tu = thu tu app thu). Dung 'addresses' de ghi nhieu dia chi, vd [{'address':'192.168.1.10','port':367"
+    },
+    {
+      "name": "ayc_set_section",
+      "description": "Chuyen 1 phong vao 1 section (nhom phong, thuong la tang: 'Tầng 6', 'Ngoài nhà'...). Chua co section thi tu tao; section rong tu bi bo. Xem "
+    },
+    {
+      "name": "ayc_rename_section",
+      "description": "Doi ten 1 section."
+    },
+    {
+      "name": "ayc_set_irtrans",
+      "description": "Them/sua ket noi hong ngoai Irtrans (HTTP) de dung nut 'ir'. Dung host (vd '192.168.1.50' hoac '192.168.1.50:9008' hoac ten mien) hoac url d"
+    },
+    {
+      "name": "ayc_create_rooms",
+      "description": "Tao NHIEU phong 1 lan (1 lan ghi, 1 ban sao luu, hoan tac 1 buoc). rooms=[{label, section?, symbol?, titles?, groups:[...]}]; 'groups' giong"
+    },
+    {
+      "name": "ayc_plan_from_ga",
+      "description": "KHONG GHI GI. Doc danh sach dia chi nhom (GA) va DE XUAT control: ghep dia chi lenh voi 'Status_...', ghep den dim '... 1bit' + '... 8bit' t"
+    },
+    {
+      "name": "ayc_set_room_image",
+      "description": "Dat anh nen (o phong tren man hinh chinh) cho phong tu file JPEG tren may."
+    },
+    {
+      "name": "ayc_backup",
+      "description": "Sao luu file du an hien tai vao thu muc du lieu (backup/<ten>/)."
+    },
+    {
+      "name": "ayc_history",
+      "description": "Nhat ky cac lan ghi gan day (moi nhat o cuoi)."
+    },
+    {
+      "name": "ayc_undo",
+      "description": "Hoan tac lan ghi gan nhat tren du an hien tai (khoi phuc tu ban sao luu). Co the goi nhieu lan de lui nhieu buoc."
+    },
+    {
+      "name": "ayc_diagnostics",
+      "description": "Kiem tra du an: tham chieu id, o vuot luoi, ten dia chi trung (Editor khong mo duoc), dia chi mo coi, so control so voi gioi han ban mien ph"
+    },
+    {
+      "name": "ayc_fix_names",
+      "description": "Sua ten dia chi bi trung (loi Editor 'Duplicate address name ...', khong mo duoc file): them GA vao sau ten, vd 'Tung bung [2/0/0]'. Nhan tr"
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.8"
+    }
+  },
+  "keywords": [
+    "knx",
+    "aycontrol",
+    "visualization"
+  ],
+  "user_config": {
+    "ayc_project": {
+      "type": "string",
+      "title": "File .a3z mac dinh",
+      "description": "Duong dan day du toi file .a3z. De trong neu muon dung ayc_open / ayc_new.",
+      "required": false
+    },
+    "ayc_readonly": {
+      "type": "boolean",
+      "title": "Chi doc",
+      "description": "Bat = an moi tool ghi (an toan khi chi xem)",
+      "default": false,
+      "required": false
+    }
+  },
+  "homepage": "https://github.com/panhhvtc-droid/AYCONTROL-MCP-PA",
+  "documentation": "https://github.com/panhhvtc-droid/AYCONTROL-MCP-PA#readme",
+  "support": "https://github.com/panhhvtc-droid/AYCONTROL-MCP-PA/issues",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/panhhvtc-droid/AYCONTROL-MCP-PA.git"
+  }
+}

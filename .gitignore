@@ -1,0 +1,35 @@
+# Du lieu rieng tren may - KHONG dua len GitHub (co token / mat khau / IP cong trinh)
+danh-sach-*.json
+DANG-KET-NOI.txt
+config.json
+*.jsonl
+backup/
+backups/
+lm/*/
+trivum/*/
+nhat-ky*
+lich-su*
+*.svs
+*.bak*
+
+# Goi dong goi: dinh kem o GitHub Releases, khong commit
+*.mcpb
+dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# He dieu hanh / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.tmp
+
+# File du an cua khach - khong dua len
+*.a3z
+!tests/mau/*.a3z
+*-MCP.ksp
